@@ -6,6 +6,7 @@ import { BOOKS, BOOK, parseRef, pick } from "../js/bible.js";
 import { PRAYERS, PRAYER } from "../js/prayers.js";
 import { MYSTERIES, CHAPLETS, STATIONS, NOVENAS, MASS } from "../js/devotions.js";
 import { SAINTS } from "../js/saints.js";
+import { SUPPORT, supportReady } from "../js/config.js";
 
 const json = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const lect = json("data/lectionary.json"), cache = {};
@@ -93,4 +94,11 @@ test("devotions are well formed", () => {
   assert.equal(CHAPLETS.sorrows.steps().filter((s) => s.id === "hail-mary").length, 52);
   for (const c of Object.values(CHAPLETS)) for (const s of c.steps("joyful")) assert.ok(s.mystery || PRAYER[s.id] || s.en, s.title);
   for (const s of SAINTS) { assert.match(s.date, /^\d\d-\d\d$/); assert.ok("SLFMO".includes(s.rank) && "wrv".includes(s.color) && s.bio, s.name); }
+});
+
+test("support is offered only with real payment and cancel links", () => {
+  const link = "https://buy.stripe.com/x", manage = "https://billing.stripe.com/p/login/x";
+  assert.equal(supportReady({ link, manage }), true);
+  for (const s of [{ link: "", manage: "" }, { link, manage: "" }, { link: "javascript:alert(1)", manage }]) assert.equal(supportReady(s), false);
+  assert.equal(supportReady(), !!(SUPPORT.link && SUPPORT.manage));
 });

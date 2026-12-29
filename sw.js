@@ -1,7 +1,7 @@
 // Offline support. The shell and Gospels are saved on install; other books on first use,
 // or all at once from Settings.
-const CACHE = "lumen-1";
-const SHELL = ["./", "app.css", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "js/app.js", "js/views.js", "js/ui.js", "js/store.js", "js/bible.js", "js/calendar.js", "js/saints.js", "js/prayers.js", "js/devotions.js", "js/rose.js",
+const CACHE = "lumen-2";
+const SHELL = ["./", "app.css", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "js/app.js", "js/config.js", "js/views.js", "js/ui.js", "js/store.js", "js/bible.js", "js/calendar.js", "js/saints.js", "js/prayers.js", "js/devotions.js", "js/rose.js",
   "data/lectionary.json", ...["MAT", "MRK", "LUK", "JHN", "PSA", "ACT", "ISA"].map((b) => `data/bible/web/${b}.json`),
   ...["grenze-gotisch-latin-500-normal", "alegreya-latin-400-normal", "alegreya-latin-400-italic", "alegreya-latin-700-normal", "alegreya-latin-ext-400-normal", "alegreya-sans-latin-400-normal", "alegreya-sans-latin-500-normal", "alegreya-sans-latin-700-normal"].map((f) => `fonts/${f}.woff2`)];
 

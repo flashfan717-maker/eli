@@ -5,7 +5,7 @@ import * as V from "./views.js";
 import { db, save } from "./store.js";
 
 const ROUTES = { today: V.today, readings: V.readings, rosary: V.rosary, prayers: V.prayers, prayer: V.prayerView, more: V.more, bible: V.bible, calendar: V.calendar, saints: V.saints, stations: V.stations,
-  novenas: V.novenas, novena: V.novena, confession: V.confession, examen: V.examen, mass: V.mass, faith: V.faith, journal: V.journal, options: V.options };
+  novenas: V.novenas, novena: V.novena, confession: V.confession, examen: V.examen, mass: V.mass, faith: V.faith, journal: V.journal, options: V.options, support: V.support };
 const TABS = [
   ["today", "Today", '<circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="2.8"/><path d="M12 2.8v6.4M12 14.8v6.4M2.8 12h6.4M14.8 12h6.4"/>'],
   ["readings", "Readings", '<path d="M12 6C9.5 4.2 6 4 3 4.6v14c3-.6 6.500-.4 9 1.400 2.500-1.800 6-2 9-1.400v-14C18 4 14.500 4.200 12 6zM12 6v14"/>'],

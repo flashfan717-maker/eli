@@ -6,6 +6,7 @@ import { BOOKS, BOOK, GROUPS, book, pick, prettyRef, parseRef } from "./bible.js
 import { PRAYERS, PRAYER, CATS } from "./prayers.js";
 import { MYSTERIES, mysteryFor, CHAPLETS, stepText, STATIONS, NOVENAS, EXAMEN, EXAMINATION, CONFESSION, FAITH, MASS } from "./devotions.js";
 import { rose } from "./rose.js";
+import { SUPPORT, supportReady } from "./config.js";
 import { esc, longDate, MONTHS, COLORS, SEASONS, toast, copy, scripture, plain, prayer, plainPrayer, speak, hush, sayBtn, sizeBtns, applySize, pills } from "./ui.js";
 
 export const opts = () => ({ region: db.settings.region, ascension: db.settings.ascension, epiphany: db.settings.epiphany, corpus: db.settings.corpus });
@@ -315,8 +316,15 @@ export async function more() {
   const G = [["Scripture and calendar", [["bible", "The Bible", "All 73 books, searchable, in two translations"], ["calendar", "Liturgical calendar", "Seasons, colours, feasts and holy days for any year"], ["saints", "Saints", "Short lives of the saints through the year"]]],
     ["Devotions", [["stations", "Stations of the Cross", "The way from Pilate’s court to the tomb"], ["rosary-mercy", "Divine Mercy Chaplet", "For three o’clock, or any hour"], ["novenas", "Novenas", "Nine days of prayer, with your place kept"], ["examen", "Evening examen", "Look back over the day with God"]]],
     ["Sacraments", [["confession", "Confession", "Examination of conscience and what to say"], ["mass", "Guide to the Mass", "What happens, why, and the Latin responses"]]],
-    ["Learn and keep", [["faith", "Basics of the faith", "Commandments, sacraments, works of mercy and more"], ["journal", "Prayer journal", "Intentions, thanks and answered prayers, kept private"], ["options", "Settings", "Region, text size, offline use, backup"]]]];
+    ["Learn and keep", [["faith", "Basics of the faith", "Commandments, sacraments, works of mercy and more"], ["journal", "Prayer journal", "Intentions, thanks and answered prayers, kept private"], ["options", "Settings", "Region, text size, offline use, backup"], ...(supportReady() ? [["support", "Support Lumen", `Optional, ${SUPPORT.price} a month`]] : [])]]];
   return page("More", "", `<section class="band"><div class="cols">${G.map(([t, l]) => `<div><h2>${t}</h2><ul class="list">${l.map(([h, a, b]) => `<li><a href="#${h}"><span><b>${a}</b><small>${b}</small></span>${chev}</a></li>`).join("")}</ul></div>`).join("")}</div><p class="sub" style="margin:28px 0 0">To find a church and Mass times near you, see <a href="https://masstimes.org">masstimes.org</a>.</p></section>`);
+}
+
+export async function support() {
+  if (!supportReady()) return more();
+  return page("Support Lumen", "Everything in the app is free, and stays free, whether you give or not.", `<section class="band"><p class="quote" style="max-width:34em">If Lumen helps you pray and you would like to help its maker keep it going, you can give ${SUPPORT.price} a month.</p>
+<div class="row"><a class="btn" href="${SUPPORT.link}" target="_blank" rel="noopener">Give ${SUPPORT.price} a month</a><a class="btn q" href="${SUPPORT.manage}" target="_blank" rel="noopener">Manage or cancel</a></div>
+<p class="sub" style="max-width:42em;margin-top:22px">It renews each month until you cancel, which you can do at any time. Payment is handled by Stripe on its own page, and Lumen never sees your card. Your support goes to the app’s maker. It is not a gift to the Church or to a charity, and is not tax-deductible.</p></section>`, back("more", "More"));
 }
 
 export async function calendar(args) {

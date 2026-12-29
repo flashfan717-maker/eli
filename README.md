@@ -16,6 +16,10 @@ A web app that installs on a phone or computer and works offline. No account, no
 
 To put it online, serve this folder from any static host over HTTPS (GitHub Pages works). When you change files, bump `CACHE` in `sw.js`.
 
+## Monthly support (optional)
+
+Fill in `link` and `manage` in `js/config.js` with a Stripe Payment Link for a monthly price and the Stripe customer portal link. "Support Lumen" then appears under More. Until both are set it stays hidden.
+
 ## Layout
 
 - `js/calendar.js` computes the General Roman Calendar and chooses readings; `js/saints.js` holds the fixed feasts
