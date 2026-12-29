@@ -1,6 +1,8 @@
 // Data files (cached in memory) and the person's own data (kept only in this browser).
 const mem = new Map();
 export function load(path) {
+  const inPage = document.getElementById(path); // Open-Lumen.html carries its data with it
+  if (inPage && !mem.has(path)) mem.set(path, Promise.resolve(JSON.parse(inPage.textContent)));
   if (!mem.has(path)) {
     mem.set(path, fetch(path).then((r) => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); })
       .catch((e) => { mem.delete(path); throw e; }));

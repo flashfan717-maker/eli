@@ -102,3 +102,9 @@ test("support is offered only with real payment and cancel links", () => {
   for (const s of [{ link: "", manage: "" }, { link, manage: "" }, { link: "javascript:alert(1)", manage }]) assert.equal(supportReady(s), false);
   assert.equal(supportReady(), !!(SUPPORT.link && SUPPORT.manage));
 });
+
+test("Open-Lumen.html is up to date (npm run build)", async () => {
+  const { sourceHash } = await import("../tools/source_hash.mjs");
+  const head = readFileSync(new URL("../Open-Lumen.html", import.meta.url), "utf8").slice(0, 4000);
+  assert.ok(head.includes(`content="${sourceHash()}"`));
+});

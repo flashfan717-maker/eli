@@ -9,10 +9,18 @@ A web app that installs on a phone or computer and works offline. No account, no
 - **Prayer book** in English and Latin, litanies, favourites, reading aloud
 - **Calendar and saints**, Stations of the Cross, novenas, examen, confession guide, Mass guide, basics of the faith, private journal
 
-## Run
+## Use it from the ZIP
+
+1. On GitHub choose **Code**, then **Download ZIP**, and unzip it.
+2. Double-click **Open-Lumen.html**. It opens in your browser and needs no internet connection.
+
+Keep the file in the same place: your journal and progress belong to that copy in that browser. On a phone, use the online version instead.
+
+## Run the source
 
     npm start      # http://localhost:8080
     npm test
+    npm run build  # rebuilds Open-Lumen.html; run after changing any app file
 
 To put it online, serve this folder from any static host over HTTPS (GitHub Pages works). When you change files, bump `CACHE` in `sw.js`.
 
